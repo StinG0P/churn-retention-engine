@@ -1,0 +1,173 @@
+{
+  "leakage_check": {
+    "status": "PASS",
+    "dropped_cols": [
+      "user_id",
+      "churned_30d"
+    ],
+    "used_cols": [
+      "city_tier",
+      "plan_type",
+      "monthly_fee_inr",
+      "acquisition_channel",
+      "tenure_days",
+      "total_txns",
+      "successful_txns",
+      "failed_txns",
+      "refunded_txns",
+      "total_spend_inr",
+      "failed_payments_30d",
+      "failed_upi_card_30d",
+      "payment_failure_rate",
+      "days_since_last_txn",
+      "total_tickets",
+      "cancellation_tickets",
+      "billing_tickets",
+      "avg_resolution_hours",
+      "max_resolution_hours",
+      "avg_csat_score",
+      "null_csat_tickets",
+      "active_weeks_total",
+      "sessions_last_30d",
+      "sessions_prev_30d",
+      "session_change_ratio",
+      "minutes_last_30d",
+      "minutes_prev_30d",
+      "core_feature_adoption_rate"
+    ],
+    "categorical_cols": [
+      "city_tier",
+      "plan_type",
+      "acquisition_channel"
+    ],
+    "numeric_cols": [
+      "monthly_fee_inr",
+      "tenure_days",
+      "total_txns",
+      "successful_txns",
+      "failed_txns",
+      "refunded_txns",
+      "total_spend_inr",
+      "failed_payments_30d",
+      "failed_upi_card_30d",
+      "payment_failure_rate",
+      "days_since_last_txn",
+      "total_tickets",
+      "cancellation_tickets",
+      "billing_tickets",
+      "avg_resolution_hours",
+      "max_resolution_hours",
+      "avg_csat_score",
+      "null_csat_tickets",
+      "active_weeks_total",
+      "sessions_last_30d",
+      "sessions_prev_30d",
+      "session_change_ratio",
+      "minutes_last_30d",
+      "minutes_prev_30d",
+      "core_feature_adoption_rate"
+    ],
+    "null_count": 0,
+    "inf_count": 0,
+    "constant_cols": [],
+    "max_abs_target_corr": 0.3911,
+    "max_corr_feature": "avg_resolution_hours"
+  },
+  "best_model": "LogisticRegression",
+  "models": {
+    "LogisticRegression": {
+      "cv_roc_auc_mean": 0.753,
+      "cv_pr_auc_mean": 0.5072,
+      "val": {
+        "roc_auc": 0.743,
+        "pr_auc": 0.5241,
+        "f1": 0.4974,
+        "precision_at_top15": 0.5841,
+        "recall_at_top15": 0.4286,
+        "brier_score": 0.1914
+      },
+      "test": {
+        "roc_auc": 0.732,
+        "pr_auc": 0.5014,
+        "f1": 0.4853,
+        "precision_at_top15": 0.5398,
+        "recall_at_top15": 0.3987,
+        "brier_score": 0.1929
+      }
+    },
+    "XGBoost": {
+      "cv_roc_auc_mean": 0.727,
+      "cv_pr_auc_mean": 0.4626,
+      "val": {
+        "roc_auc": 0.7017,
+        "pr_auc": 0.4646,
+        "f1": 0.503,
+        "precision_at_top15": 0.5044,
+        "recall_at_top15": 0.3701,
+        "brier_score": 0.1766
+      },
+      "test": {
+        "roc_auc": 0.7132,
+        "pr_auc": 0.4578,
+        "f1": 0.4647,
+        "precision_at_top15": 0.5221,
+        "recall_at_top15": 0.3856,
+        "brier_score": 0.1784
+      }
+    },
+    "LightGBM": {
+      "cv_roc_auc_mean": 0.7274,
+      "cv_pr_auc_mean": 0.4774,
+      "val": {
+        "roc_auc": 0.7031,
+        "pr_auc": 0.4616,
+        "f1": 0.4986,
+        "precision_at_top15": 0.5398,
+        "recall_at_top15": 0.3961,
+        "brier_score": 0.1811
+      },
+      "test": {
+        "roc_auc": 0.7152,
+        "pr_auc": 0.4488,
+        "f1": 0.4884,
+        "precision_at_top15": 0.4867,
+        "recall_at_top15": 0.3595,
+        "brier_score": 0.182
+      }
+    }
+  },
+  "top_global_shap_features": [
+    {
+      "feature": "avg_resolution_hours",
+      "mean_abs_shap": 0.4416
+    },
+    {
+      "feature": "active_weeks_total",
+      "mean_abs_shap": 0.3265
+    },
+    {
+      "feature": "sessions_last_30d",
+      "mean_abs_shap": 0.2429
+    },
+    {
+      "feature": "days_since_last_txn",
+      "mean_abs_shap": 0.2203
+    },
+    {
+      "feature": "sessions_prev_30d",
+      "mean_abs_shap": 0.2109
+    },
+    {
+      "feature": "avg_csat_score",
+      "mean_abs_shap": 0.1274
+    },
+    {
+      "feature": "minutes_prev_30d",
+      "mean_abs_shap": 0.1142
+    },
+    {
+      "feature": "tenure_days",
+      "mean_abs_shap": 0.105
+    }
+  ]
+}

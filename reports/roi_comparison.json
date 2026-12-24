@@ -1,0 +1,53 @@
+{
+  "assumptions": {
+    "offer_discount_pct": 0.2,
+    "outreach_cost_inr": 50.0,
+    "expected_save_rate": 0.3,
+    "retention_horizon_months": 6
+  },
+  "test_set_size": 750,
+  "test_churn_rate_pct": 20.4,
+  "optimal_threshold": 0.46,
+  "strategies": [
+    {
+      "strategy": "1. Do Nothing",
+      "targeted_users": 0,
+      "true_churners_targeted": 0,
+      "expected_saves": 0.0,
+      "retained_revenue_inr": 0.0,
+      "campaign_cost_inr": 0.0,
+      "net_profit_inr": 0.0,
+      "roi_pct": 0.0
+    },
+    {
+      "strategy": "2. Blanket Offer (All Users)",
+      "targeted_users": 750,
+      "true_churners_targeted": 153,
+      "expected_saves": 45.9,
+      "retained_revenue_inr": 317424.6,
+      "campaign_cost_inr": 234850.0,
+      "net_profit_inr": 82574.6,
+      "roi_pct": 35.16
+    },
+    {
+      "strategy": "3. Target Top 15% Risk",
+      "targeted_users": 113,
+      "true_churners_targeted": 61,
+      "expected_saves": 18.3,
+      "retained_revenue_inr": 122290.2,
+      "campaign_cost_inr": 32127.4,
+      "net_profit_inr": 90162.8,
+      "roi_pct": 280.64
+    },
+    {
+      "strategy": "4. Profit-Optimal (p >= 0.46)",
+      "targeted_users": 247,
+      "true_churners_targeted": 98,
+      "expected_saves": 29.4,
+      "retained_revenue_inr": 191523.6,
+      "campaign_cost_inr": 71600.6,
+      "net_profit_inr": 119923.0,
+      "roi_pct": 167.49
+    }
+  ]
+}
